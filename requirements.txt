@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# SG-CycleGAN — dependency specification
+#
+# Install PyTorch first, matching the CUDA version of the training machine:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# then install the remaining packages below.
+#
+# !! VERSIONS MARKED "UNVERIFIED" MUST BE CONFIRMED BEFORE UPLOAD !!
+# The versions listed for torch / torchvision / numpy / Pillow were read from
+# the CPU-only environment used for code verification, NOT from the machine
+# that produced the reported results. Replace them with the versions actually
+# present in the training environment (pip freeze) before publishing.
+# ---------------------------------------------------------------------------
+
+# --- deep learning ---------------------------------------------------------
+# UNVERIFIED — confirm against the training environment.
+torch==2.15.0
+torchvision==0.29.2
+
+# --- numerics / imaging ----------------------------------------------------
+# UNVERIFIED — confirm against the training environment.
+numpy==2.5.4
+Pillow==13.0.0
+
+# UNVERIFIED — not installed in the verification environment; pin the version
+# used for training.
+opencv-python
+
+# --- model definition ------------------------------------------------------
+# Required by models_conv_dann.py (rearrange, Rearrange).
+# UNVERIFIED — not installed in the verification environment.
+einops
+
+# --- configuration ---------------------------------------------------------
+# Required by train.py / SG-CycleGAN.py to load config/train_config.yaml.
+# UNVERIFIED — not installed in the verification environment.
+PyYAML
+
+# --- training visualisation ------------------------------------------------
+# Required by utils.py (Logger -> Visdom). Only needed if the Visdom logger
+# is enabled; install it to keep utils.py importable.
+# UNVERIFIED — not installed in the verification environment.
+visdom

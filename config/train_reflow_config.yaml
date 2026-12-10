@@ -1,7 +1,8 @@
 base_channels: 256  # base_channels大一些有好处
-epochs: 20 # 训练多少个epoch
+epochs: 30 # 论文：Rectified Flow 后处理阶段训练 30 个 epoch
 batch_size: 16  # batch_size小一些
-lr: 0.00001  # 学习率
+lr: 0.0001  # 论文：AdamW 学习率 1e-4
+weight_decay: 0.1  # 论文：AdamW weight_decay 0.1
 lr_adjust_epoch: 10 # 学习率调整的epoch，降为原有的10%
 batch_print_interval: 100 # 打印间隔，以batch为单位
 checkpoint_save_interval: 10 # 模型保存间隔，以epoch为单位
@@ -12,4 +13,4 @@ device: 'cuda' # cuda、cpu、mps(only macbook)
 # reflow新增参数
 img_root_path: './data/reflow_img'  # 图像的地址
 noise_root_path: './data/reflow_noise'  # 噪声的地址
-checkpoint_path: './checkpoints/v1.1-cfg/miniunet_49.pth'  # 模型的地址 finetune
+checkpoint_path: './checkpoints/v1.1-cfg/miniunet_6.pth'  # 模型的地址 finetune（对应 CycleGAN 7 epoch 训练完成的最终检查点）

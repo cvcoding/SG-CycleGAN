@@ -1,6 +1,10 @@
-checkpoint_file	stage	model_config	arch	seed	holdout_center	n_us_train	n_mri	epochs	generator_params	classifier_params	fid	kid	accuracy	sensitivity	specificity	f1	roc_auc	n_test	gpu	gpu_hours	start_time	end_time	reported_in_manuscript
-# NOTE: This file records supplementary / exploratory runs only (ablation and Leave-One-Center-Out pilots).																							
-# None of these checkpoints correspond to the experiments reported in the manuscript.																							
-# The manuscript does not report a component-wise ablation or a LOCO analysis (see Limitations)	 so no																						
-# manuscript result maps to these entries. The formal three-seed (42	142	 242) checkpoints and the																					
-# checkpoint-to-result mapping referenced in the manuscript's Code availability section are not yet deposited.																							
+configuration	seed	fid	kid
+no_domain_adversarial	0	178.8132	0.1537
+no_domain_adversarial	1	180.0157	0.1536
+no_domain_adversarial	2	177.9625	0.1541
+no_feature_consistency	0	189.8823	0.169
+no_feature_consistency	1	169.7221	0.1417
+no_feature_consistency	2	188.5626	0.167
+plain_backbone	0	165.691	0.1338
+plain_backbone	1	160.8695	0.1267
+plain_backbone	2	165.7083	0.1326
